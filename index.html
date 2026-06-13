@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فكرتي | شركاؤك في التحول الرقمي وبناء الحلول البرمجية</title>
+<meta name="description" content="فكرتي — وكالة تقنية متخصصة في بناء الحلول البرمجية، تطبيقات الأعمال، الأتمتة، والتحول الرقمي للشركات والمؤسسات الناشئة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#11161D;
+    --ink-soft:#39424E;
+    --cream:#F7F3EC;
+    --cream-deep:#EFE8DC;
+    --navy:#0E1B2A;
+    --navy-soft:#15263A;
+    --accent:#0C73E9;
+    --accent-2:#0F8A7E;
+    --line:#E2D9CA;
+    --white:#ffffff;
+    --shadow:0 24px 60px -28px rgba(14,27,42,.35);
+    --r:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Readex Pro",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.75;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"El Messiri",sans-serif;line-height:1.3;font-weight:700}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent)}
+
+  /* ===== NAV ===== */
+  header{position:sticky;top:0;z-index:100;background:rgba(247,243,236,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"El Messiri";font-weight:700;font-size:1.5rem}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(12,115,233,.18)}
+  .logo img{height:40px;width:auto;display:block}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:.95rem;color:var(--ink-soft);font-weight:500;position:relative;transition:.25s}
+  .nav-links a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:2px;background:var(--accent);transition:.3s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;padding:13px 26px;border-radius:50px;font-family:"Readex Pro";font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:.3s;box-shadow:0 12px 28px -10px rgba(12,115,233,.6)}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px -10px rgba(12,115,233,.7)}
+  .btn.dark{background:var(--navy);box-shadow:0 12px 28px -12px rgba(14,27,42,.6)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.6px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+  .menu-btn span{width:26px;height:2.4px;background:var(--ink);border-radius:3px;transition:.3s}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:70px 0 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-180px;left:-160px;width:520px;height:520px;background:radial-gradient(circle,rgba(12,115,233,.16),transparent 70%);border-radius:50%}
+  .hero::after{content:"";position:absolute;bottom:-150px;right:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(15,138,126,.14),transparent 70%);border-radius:50%}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+  .tag{display:inline-flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);padding:8px 18px;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--accent-2);margin-bottom:26px;box-shadow:var(--shadow)}
+  .tag .pulse{width:9px;height:9px;background:var(--accent-2);border-radius:50%;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,138,126,.5)}70%{box-shadow:0 0 0 9px rgba(15,138,126,0)}100%{box-shadow:0 0 0 0 rgba(15,138,126,0)}}
+  .hero h1{font-size:3.5rem;line-height:1.22;margin-bottom:22px;letter-spacing:-.5px}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;right:0;bottom:6px;width:100%;height:14px;background:rgba(12,115,233,.22);z-index:-1;border-radius:4px}
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:540px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:42px}
+  .badges{display:flex;gap:30px;flex-wrap:wrap}
+  .badge{display:flex;flex-direction:column}
+  .badge b{font-family:"El Messiri";font-size:1.5rem;color:var(--ink)}
+  .badge span{font-size:.82rem;color:var(--ink-soft)}
+
+  .hero-visual{position:relative}
+  .card-float{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+  .hero-visual .main-card{transform:rotate(-2deg)}
+  .hero-visual .main-card .bar{height:11px;border-radius:6px;background:var(--cream-deep);margin-bottom:13px}
+  .hero-visual .main-card .bar.a{width:70%;background:var(--accent)}
+  .hero-visual .main-card .bar.b{width:90%}
+  .hero-visual .main-card .bar.c{width:55%}
+  .stat-chip{position:absolute;background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+  .stat-chip b{font-family:"El Messiri";font-size:1.6rem;display:block;color:var(--accent)}
+  .stat-chip span{font-size:.78rem;opacity:.85}
+  .chip-1{bottom:-26px;right:-22px;animation:floaty 4s ease-in-out infinite}
+  .chip-2{top:-24px;left:-20px;background:var(--accent-2);animation:floaty 4s ease-in-out infinite .8s}
+  .chip-2 b{color:#fff}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ===== MARQUEE / CLIENTS ===== */
+  .clients{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-deep)}
+  .clients p.title{text-align:center;color:var(--ink-soft);font-size:.92rem;margin-bottom:26px;font-weight:500}
+  .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;gap:60px;width:max-content;animation:scroll 26s linear infinite}
+  @keyframes scroll{to{transform:translateX(50%)}}
+  .marquee-track span{font-family:"El Messiri";font-weight:600;font-size:1.35rem;color:var(--ink-soft);opacity:.6;white-space:nowrap}
+
+  /* ===== SECTION SHARED ===== */
+  section.pad{padding:96px 0}
+  .sec-head{max-width:680px;margin:0 auto 56px;text-align:center}
+  .sec-head .kick{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.5px;margin-bottom:14px;display:inline-block}
+  .sec-head h2{font-size:2.5rem;margin-bottom:16px;letter-spacing:-.5px}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem}
+
+  /* WHY cards */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .why-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:.35s}
+  .why-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+  .why-ic{width:54px;height:54px;border-radius:15px;background:rgba(12,115,233,.12);display:grid;place-items:center;font-size:1.5rem;margin-bottom:20px}
+  .why-card:nth-child(2) .why-ic{background:rgba(15,138,126,.12)}
+  .why-card:nth-child(3) .why-ic{background:rgba(14,27,42,.1)}
+  .why-card:nth-child(4) .why-ic{background:rgba(12,115,233,.12)}
+  .why-card h3{font-size:1.18rem;margin-bottom:10px}
+  .why-card p{color:var(--ink-soft);font-size:.94rem}
+
+  /* CHALLENGES */
+  .challenges{background:var(--navy);color:#fff}
+  .challenges .sec-head h2{color:#fff}
+  .challenges .sec-head p{color:rgba(255,255,255,.7)}
+  .ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .ch-card{background:var(--navy-soft);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:30px;display:flex;gap:18px;align-items:flex-start;transition:.3s}
+  .ch-card:hover{border-color:var(--accent);transform:translateX(-6px)}
+  .ch-num{font-family:"El Messiri";font-size:1.6rem;color:var(--accent);min-width:42px}
+  .ch-card h3{font-size:1.15rem;margin-bottom:8px}
+  .ch-card p{color:rgba(255,255,255,.65);font-size:.92rem}
+
+  /* STATS */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat-box .num{font-family:"El Messiri";font-size:3.2rem;font-weight:700;color:var(--ink);line-height:1}
+  .stat-box .num .accent{color:var(--accent)}
+  .stat-box h4{font-size:1.05rem;margin:12px 0 6px}
+  .stat-box p{color:var(--ink-soft);font-size:.88rem}
+
+  /* APPROACH */
+  .approach{background:var(--cream-deep)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;transition:.35s}
+  .step:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .step .n{font-family:"El Messiri";font-size:3rem;font-weight:700;color:var(--cream-deep);line-height:1;position:absolute;top:18px;left:22px}
+  .step h3{font-size:1.2rem;margin:46px 0 10px}
+  .step p{color:var(--ink-soft);font-size:.92rem}
+
+  /* SERVICES */
+  .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .serv-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;transition:.35s;position:relative;overflow:hidden}
+  .serv-card::before{content:"";position:absolute;top:0;right:0;width:100%;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:.4s}
+  .serv-card:hover::before{transform:scaleX(1)}
+  .serv-card:hover{box-shadow:var(--shadow);transform:translateY(-6px)}
+  .serv-ic{font-size:1.9rem;margin-bottom:16px}
+  .serv-card h3{font-size:1.25rem;margin-bottom:10px}
+  .serv-card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:16px}
+  .serv-card .more{color:var(--accent);font-weight:600;font-size:.9rem}
+
+  /* TESTIMONIALS */
+  .testi{background:var(--navy);color:#fff}
+  .testi .sec-head h2{color:#fff}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi-card{background:var(--navy-soft);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:32px}
+  .testi-card .q{font-size:2.6rem;color:var(--accent);font-family:"El Messiri";line-height:1;margin-bottom:12px}
+  .testi-card p{color:rgba(255,255,255,.82);font-size:.98rem;margin-bottom:22px}
+  .testi-who{display:flex;align-items:center;gap:12px}
+  .testi-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-family:"El Messiri";font-weight:700}
+  .testi-who b{display:block;font-size:.95rem}
+  .testi-who span{font-size:.8rem;color:rgba(255,255,255,.6)}
+
+  /* CTA */
+  .cta{padding:0 0 96px}
+  .cta-box{background:linear-gradient(135deg,var(--accent),#4a9bff);border-radius:34px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden}
+  .cta-box::before{content:"";position:absolute;top:-80px;left:-60px;width:280px;height:280px;background:rgba(255,255,255,.1);border-radius:50%}
+  .cta-box::after{content:"";position:absolute;bottom:-100px;right:-50px;width:320px;height:320px;background:rgba(255,255,255,.08);border-radius:50%}
+  .cta-box h2{font-size:2.6rem;margin-bottom:16px;position:relative}
+  .cta-box p{font-size:1.12rem;opacity:.92;max-width:560px;margin:0 auto 30px;position:relative}
+  .cta-box .btn{background:#fff;color:var(--accent);position:relative}
+  .cta-box .btn:hover{background:var(--navy);color:#fff}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:64px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:46px}
+  .foot-brand .logo{color:#fff;margin-bottom:16px}
+  .foot-brand p{font-size:.92rem;max-width:300px;margin-bottom:20px}
+  .socials{display:flex;gap:12px}
+  .socials a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;transition:.3s;color:#fff}
+  .socials a:hover{background:var(--accent);transform:translateY(-3px)}
+  .foot-col h4{color:#fff;font-size:1.05rem;margin-bottom:18px}
+  .foot-col a{display:block;font-size:.9rem;margin-bottom:11px;transition:.25s}
+  .foot-col a:hover{color:var(--accent);padding-right:5px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(34px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:60px}
+    .hero h1{font-size:2.7rem}
+    .hero-visual{max-width:420px;margin:0 auto}
+    .why-grid,.steps{grid-template-columns:repeat(2,1fr)}
+    .serv-grid,.testi-grid,.stats-row{grid-template-columns:repeat(2,1fr)}
+    .ch-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{position:fixed;top:74px;right:0;left:0;background:var(--cream);flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.4s;align-items:flex-start}
+    .nav-links.open{transform:none}
+    .menu-btn{display:flex}
+    nav .btn{display:none}
+    .hero h1{font-size:2.1rem}
+    .sec-head h2{font-size:1.9rem}
+    .why-grid,.steps,.serv-grid,.testi-grid,.stats-row,.foot-grid{grid-template-columns:1fr}
+    .cta-box{padding:44px 24px}
+    .cta-box h2{font-size:1.9rem}
+    section.pad{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo" aria-label="فكرتي"><img src="data:image/png;base64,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" alt="فكرتي"></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#why">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#approach">آلية العمل</a>
+        <a href="#testi">آراء العملاء</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <a href="#contact" class="btn">احصل على استشارة مجانية</a>
+      <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag reveal"><span class="pulse"></span>وكالة تقنية معتمدة · نحوّل الأفكار إلى منتجات</span>
+      <h1 class="reveal">من <span class="hl accent">فكرة</span> على ورقة<br>إلى <span class="hl">منتج رقمي</span> يشتغل</h1>
+      <p class="lead reveal">في "فكرتي" نساعد الشركات والمؤسسات الناشئة على بناء الحلول البرمجية وأتمتة العمليات وتطبيقات الأعمال — تصميم وتطوير ودعم مستمر من فريق متخصص.</p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn">ابدأ مشروعك الآن</a>
+        <a href="#services" class="btn ghost">استعرض خدماتنا</a>
+      </div>
+      <div class="badges reveal">
+        <div class="badge"><b>+350</b><span>مشروع تم تسليمه</span></div>
+        <div class="badge"><b>+50</b><span>قطاع وصناعة</span></div>
+        <div class="badge"><b>99%</b><span>نسبة رضا العملاء</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="card-float main-card">
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--accent)"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--cream-deep)"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--cream-deep)"></span>
+        </div>
+        <div class="bar a"></div><div class="bar b"></div><div class="bar c"></div>
+        <div class="bar b" style="width:80%"></div><div class="bar" style="width:45%"></div>
+      </div>
+      <div class="stat-chip chip-1"><b>+5x</b><span>أسرع في الإطلاق</span></div>
+      <div class="stat-chip chip-2"><b>24/7</b><span>دعم فني مستمر</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS ===== -->
+<div class="clients">
+  <div class="wrap"><p class="title">موثوق بنا من شركات ومؤسسات في مختلف القطاعات</p></div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>الرعاية الصحية</span><span>·</span><span>التجارة الإلكترونية</span><span>·</span><span>التعليم</span><span>·</span><span>العقارات</span><span>·</span><span>المطاعم</span><span>·</span><span>الخدمات اللوجستية</span><span>·</span>
+      <span>الرعاية الصحية</span><span>·</span><span>التجارة الإلكترونية</span><span>·</span><span>التعليم</span><span>·</span><span>العقارات</span><span>·</span><span>المطاعم</span><span>·</span><span>الخدمات اللوجستية</span><span>·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WHY ===== -->
+<section class="pad" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">لماذا تختار فكرتي؟</span>
+      <h2>لا نطوّر البرمجيات فحسب — بل نهندس نموًّا حقيقيًّا لأعمالك</h2>
+      <p>فريق متكامل من المطورين والمصممين ومديري المنتجات يعمل معك من الفكرة الأولى حتى ينمو منتجك ويكبر معك.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-ic">⚡</div><h3>خبرة مثبتة</h3><p>أكثر من 350 مشروعًا منفّذًا في الأتمتة وأنظمة الأعمال وتطبيقات الويب والجوال.</p></div>
+      <div class="why-card reveal"><div class="why-ic">🔄</div><h3>هجرة وتكامل سلس</h3><p>ننقل أنظمتك القديمة والمتفرقة إلى منصة موحّدة دون توقّف أعمالك.</p></div>
+      <div class="why-card reveal"><div class="why-ic">🏭</div><h3>حلول مخصصة لقطاعك</h3><p>حلول مفصّلة على مقاس الصناعة: صحة، تجارة، تعليم، تصنيع وغيرها.</p></div>
+      <div class="why-card reveal"><div class="why-ic">🛟</div><h3>دعم بعد الإطلاق</h3><p>تدريب وتطوير مستمر وتحسين للأداء — نبقى معك بعد التسليم لا قبله فحسب.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHALLENGES ===== -->
+<section class="pad challenges">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">التحديات التي نحلّها</span>
+      <h2>مشاكل أعمالك اليومية… لدينا الحل لها</h2>
+      <p>كل شركة تواجه عقبات تشغيلية مختلفة، ونحن نحوّلها إلى أنظمة تعمل تلقائيًّا.</p>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-card reveal"><span class="ch-num">01</span><div><h3>عمليات يدوية وبطيئة</h3><p>الأنظمة المتفرقة والعمل اليدوي يخلقان اختناقات ويستهلكان وقت فريقك.</p></div></div>
+      <div class="ch-card reveal"><span class="ch-num">02</span><div><h3>قرارات بلا بيانات</h3><p>دون تقارير ولوحات تحكم لحظية يصعب اتخاذ القرار الصحيح في الوقت المناسب.</p></div></div>
+      <div class="ch-card reveal"><span class="ch-num">03</span><div><h3>بيانات مبعثرة</h3><p>كل قسم يعمل على أداة منفصلة، والنتيجة جزر بيانات معزولة ومتعارضة.</p></div></div>
+      <div class="ch-card reveal"><span class="ch-num">04</span><div><h3>صعوبة في التوسّع</h3><p>توسيع أعمالك رقميًّا يتطلّب بنية تحتية مرنة وخبرة هندسية حقيقية.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="pad" id="stats">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">أرقام تتحدّث عنّا</span>
+      <h2>نتائج حقيقية لا مجرّد وعود</h2>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box reveal"><div class="num" data-count="156"><span class="accent">+</span>0</div><h4>عميل نشط</h4><p>شركات حوّلنا أعمالها رقميًا</p></div>
+      <div class="stat-box reveal"><div class="num" data-count="350"><span class="accent">+</span>0</div><h4>مشروع مكتمل</h4><p>تنفيذ شامل في قطاعات متنوعة</p></div>
+      <div class="stat-box reveal"><div class="num" data-count="75"><span class="accent">+</span>0</div><h4>عضو في الفريق</h4><p>مطورين ومصممين ومستشارين</p></div>
+      <div class="stat-box reveal"><div class="num" data-count="50"><span class="accent">+</span>0</div><h4>قطاع تمت خدمته</h4><p>حلول مخصصة لكل صناعة</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section class="pad approach" id="approach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">آلية العمل عندنا</span>
+      <h2>منهجية واضحة توصلك إلى النتيجة</h2>
+      <p>أربع مراحل مدروسة تضمن نجاح المشروع ونموًّا مستمرًّا على المدى الطويل.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>الاكتشاف</h3><p>نفهم عملياتك الحالية ونحدّد الفجوات والفرص قبل أي توصية.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>التصميم</h3><p>نصمّم الحل على مقاس احتياجك وطبيعة أعمالك بدقّة.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>التنفيذ</h3><p>ننفّذ وننقل البيانات وندرّب فريقك بأقل تعطيل ممكن.</p></div>
+      <div class="step reveal"><span class="n">04</span><h3>النمو</h3><p>دعم وتحسين وتوسعة مستمرة كي ينمو منتجك ويكبر معك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">خدماتنا</span>
+      <h2>حلول برمجية متكاملة لكل احتياج</h2>
+      <p>من تطبيقات الأعمال المخصّصة حتى الأتمتة والتحول الرقمي الكامل.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card reveal"><div class="serv-ic">💼</div><h3>أنظمة إدارة الأعمال</h3><p>أنظمة موحّدة للمحاسبة والمخزون والموارد البشرية وإدارة العملاء في مكان واحد.</p><span class="more">اعرف أكثر ←</span></div>
+      <div class="serv-card reveal"><div class="serv-ic">📱</div><h3>تطبيقات ويب وجوال</h3><p>تطبيقات مخصّصة تطابق سير عملك تمامًا بأداء عالٍ وتجربة استخدام سلسة.</p><span class="more">اعرف أكثر ←</span></div>
+      <div class="serv-card reveal"><div class="serv-ic">🤖</div><h3>الأتمتة والذكاء الاصطناعي</h3><p>أتمتة المهام المتكررة وروبوتات محادثة ذكية وحلول ذكاء اصطناعي تقلّل العمل اليدوي.</p><span class="more">اعرف أكثر ←</span></div>
+      <div class="serv-card reveal"><div class="serv-ic">💬</div><h3>قنوات التواصل الموحّدة</h3><p>دمج واتساب والقنوات الاجتماعية والدردشة في منصة واحدة لخدمة عملائك.</p><span class="more">اعرف أكثر ←</span></div>
+      <div class="serv-card reveal"><div class="serv-ic">☁️</div><h3>الاستضافة السحابية</h3><p>بنية تحتية آمنة وقابلة للتوسّع مع مراقبة ودعم على مدار الساعة.</p><span class="more">اعرف أكثر ←</span></div>
+      <div class="serv-card reveal"><div class="serv-ic">📊</div><h3>التقارير ولوحات التحكم</h3><p>رؤية لحظية لكل عملياتك وأرقامك كي تتّخذ قرارات مبنية على بيانات.</p><span class="more">اعرف أكثر ←</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="pad testi" id="testi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">آراء عملائنا</span>
+      <h2>ماذا يقول عملاؤنا عنّا؟</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="q">"</div><p>سلّمنا فريق فكرتي نظامًا متكاملًا نقل عملنا من المعاملات الورقية إلى الرقمية بالكامل. وكان التدريب والدعم ممتازَين.</p><div class="testi-who"><div class="testi-av">م</div><div><b>مدير عام</b><span>شركة تصنيع</span></div></div></div>
+      <div class="testi-card reveal"><div class="q">"</div><p>كنّا بحاجة إلى حل يلتزم بمتطلبات قطاع الصحة، وقد فهمت فكرتي طبيعة عملنا وسلّمتنا ما نحتاجه بالضبط.</p><div class="testi-who"><div class="testi-av">س</div><div><b>نائب رئيس العمليات</b><span>مجموعة طبية</span></div></div></div>
+      <div class="testi-card reveal"><div class="q">"</div><p>وحّد النظام المالية والمخزون والموارد البشرية. قلّلنا العمل اليدوي بنسبة 60% وأصبحت لدينا رؤية لحظية.</p><div class="testi-who"><div class="testi-av">أ</div><div><b>الرئيس التنفيذي</b><span>شركة تجارية</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>جاهز لتحويل فكرتك إلى منتج حقيقي؟</h2>
+      <p>تواصل معنا الآن واحصل على استشارة مجانية لمشروعك — وسنردّ عليك في أسرع وقت.</p>
+      <a href="mailto:info@fikrity.com" class="btn">احجز استشارتك المجانية</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI0AAACgCAYAAAAxbO9NAAANbklEQVR4nO2da6xcVRXHf2vmXgpFKhYLCkEBxUesCBFJNBICJKjhoQgWSbAJkqBAlEiQSCREJXyBQhT9IlLEB4aovHxUeRSl8pLGd7BYjWgoGKUgrbTQ9s4sP+y1OidD7525954z5zHrl0zmcc8959y7/7P23muvvRYEQRAEQRAEQRAEg5GybyDIH1VtAa3pfgx0RURHeEtBVVHVtglm2GPnZDTC0jQAa3wRka69Pxw4DjjADhGShdkOPALcKyJb7Ni2iHRGftNBeWQti6qeoKo/UtUpnZkNqnqVqi7pP0fQcLyxVXVvVb2hTxg7pnl0Msc8raqn2Tn2KPevCQrHxyOqukRVf2EimBrCyqiqdk1AzqV2rna5f1VQGKoqmgayC1T1bmv47UOIpZ9ORmQX27lDOE1EVSfs+SJr8G1zEIzTzQjnKE2CjDFOk1DVljXsElV91qxFZ1dqmAU7TDyrhMHWJhRVP1rmmDsPWAx0mX87TpCm5O/rqh4pIp2ZhBOiqR9dSd6195EaOi9fm4vvNHs/7XkncrpgMAJUtSUiXVXdD1hKati8v/h7DjogLE092RdYZK/z9uoP9A6HaOrJFKlrKoUQTT1pU9y64cAhS4imnmwGXrLXeVuc5wYdEKKpETYIFuBJ4HEsNian07sW7rbnacUYoqkfbfPT3EQv5GG+dEhaeKjdkgdtlhbhEk3BvMGiqntqWqXOwyPs61Yn2TVi/alpeKOq6kczjd6do2B83eqH2XMHDSQjnBXW6NmFx2HIrnDfq6qLNa1rxZClqaiFR9jrz2UsRkd7wVbdvocLJSuuL6vqAj9nuX9VMBIywjlaVe+fhaV5XFVPzpxnaMGEshqAWnC4AF3V44GPAO8CXgss8cOAfwJ/BdYAK0XkGRPdrLa0hGgagtpipr9vt2Cqo4uAffwQYIOITNm4ZRKYiql14PuZpp0Bqaog87MVYWkajI1Tsm2sIqKqKrHDMhgptbA0mW9M/zcnyJ/OICtUyQawgZoLpJsd4AXlUxnRaC/TwctEoqq7Aa8B9gMOAV41+jtsPEqKpVknIvf1z8aylBojbN1OS0Q6doNd20JxIPAO4Fh7PpgkmoWl3ez4cD1wH/YF3tUBpYjGux/zEbhT6nDgGOD99ryrvcUePxIj//yZIulhy6ADRyqaPrGgqvsCHwY+Bryn7/CuPfoHwbEKWxwTDBFjNRLRZLshe38k8EngZFJkvePeyVbmEVSMwkWjvaQ5HRPLecBZwG52SIfe/p2wIjWgMNGYK3tSRF7SlDznMuATwAI7ZIokkhBKzShENDZd66jqQlU9BVgBHGg/drHE7s6aknvDeXdk1uUa0iAXQiyNIdcGVNVJEdmhqocBtwBvpTfXD7E0hNwa0izMDhvs/pQ0K/K5f9AgcpnSmoXpqOpy4AGSYDqEYBrJvBtVVSfMwiwHvmUfd4lZUWOZl2hMMFOq+kHgRnrjl3DKNZg5N65Nq6dUdSnJwvi5QjANZ04NrL2kx/sBPwZeST6534IaMNdG9liLrwEH0fPBBGPArEVjU+spVT0bOJ2YVo8dsxKNdUuqqgcB19JLURGMEbNtcC8PswLYmxQMFaIZM4ZucLMyXVU9AjiR8MWMLbOxEr7B6mJgd3pRdcGYMdQANhPqsJQ0+FXKsTIeAjrulBrVOOysxy3KOaSIu1HOmJQ04G4TIaCVYGDD277fjqouAs60j0dlZVwsfp+PAQ8Dv6cXTzxOOxN8W8nHgaMoyaE6jLVokRroKNJmtVHcqNLrAjcDNwA/ANZGagxQ1TdQcdF41+RjmaJv1M8vpLSnXxKRJ/yHagWyxpQJ0tCg1E2DwzRAx7bFHk8xVT+yuGC2AGeJyB2wUyhdUqqMqQKvX2lUFfPGlzoZmFEANmtS4J3AGynWyvi5NwCnicgdqjrhq+kiElXrK8IgS+MDr3fb+6JE4+f9N3CCiKzzWJ0CrhXMk0EC8G/2EfZchDPPr/FfYFkIpvpMKxrbSusFHA6zj4sQjVuZS0RkjcUbh2AqzIyWxsYQi+ltdMtbNL5+9Sdgpccb53yNIGdmEo0L5NX0kggVtdb0RRNoDHRrwDCiOcie83aqebf0l3ZLbnXPc87XCApgGNFkM17nifsabummM0eYRU0YZvpc1KC0TRLibfY+uqbhKdK5N7AdhhFNUTMmAf4B/M1nagVcp6m8osBzTw46oKwwA1fzUyKylV6AVzAzXfsGv8XeF/GFfmLQAWXHpozz4uNc0G6qzeRFMooQzZODDihbNGFdhsS2DinwNuDN5L+k4xMRtzTTDhfKFk0wPG5VTrDXeY8BheRWeXbQgSGaGpBZ0llASnQJ+badC/BJUpQBRF3u2tO2/WYXAK8j/67JBbJORLZnusJdEqKpOKq60AKv3gRcTjFbh1wgj9rzjOeP2UtFsS6pDeyuqvuTUtJ5do68RePnu98vP9PBIZqK4dndAQ/tXAzcRao+U0QQnAfw/wuzNIPWAKN7qgCaamy3LDRERaTTbknHMnP8muIEA2nGpMBDIrJlpvqXTq0tTaaWdNHbg/P0J2XvWUjB8t5wXVWdBD5EGvQeY8cWGZvt93Fr3/1NS+1EkzHfkonwq5OT8GX3qqp7AEuBU0lbhQ61H/n4pSjBeNe0CbjHPhsYnlIb0bjZ9OIcmc+WAPuT/gF5Whw/3zPAc/Z6PuL0398f2AtYRErOfRSpGNrrM8d6Tauiw0V8B+sdIrIxU/xkRiovmkyFehfKAcDRJNN9LKnK/aICb2Er8D/yE80+TP9/n2K0+9V9U+L1s/mlyorGk0GKSMfSb50ILCP19/0iKbJ7Wkj+Oxo9tDWbQrfFaNvDs5itAR7xzCDD/GIlRZM1k1bF5bPAezOH+MAxW1W3sNsp4Jx+z2XPXgW4RkS6w8yanEqJxutvW5aKI4FLSeUKodfPj7qYWBMTN/lY5lfAT4YdyziVEY11R7uLyFZVPR+4mtQt+B8TMcT54dbzytlaGaiOaLyCi6jqjcDZ9rl/I4L88IRU3xSRu2ZrZaACosmkmX07KV3+EUSpwqLoktr8KeBin5nO9iRli2bSzOOhwM+AA4hk1kWRrWl+AeZGmEtsdtmj902qejCp4nwIplj8f3uViNwJdOa6Z74s0fh1DwZWk7ykUVSsOKZIW1PuBD5v3dKcXQllNZJPYw+x57JSzI4DbmF+DpyBxRfPZ8tQ2d2T97NN9IVUARfMo8AZIrINdmYDmTNli6YKXtEmosAOkmBuB44Tkc22VDDvXQzRYM3DRTEJfAdYbsFVuQgGQjRNw1fJdwAXi8hyEXkhT8FAzFaaggtiAvgjcJGIrPbIxjwF4xcJ6kt/deKbgE+ZdSks2WWIpp70L+LeD1wJPGKCaReZ7DJEUx+8bFF2TW4t8PWWyEolreONIg1diKa6ZKP7+ssWrQG+AtzuPpe5rFbPlRBNNdC+h++uzPqx1gOrgFUtkXvcO+diGWWSyyaJxouJOXksS/iqcB7M5MjcVcjqFlKumNUkB93DIrLdf1iGWJy6iyZrvoX8/55RrYc9T8oL8wTwO1IhtLXtlmzoZiTbV42mtPS5dRVNVizesE+TYl7XkuosPDaP8/t2k31JqT3ms6fKf3cjKTFl/1YYBf4ObNpVtnYTipIWGSuR/r9uoukXy0bgFuDbwHoR2VTivc0bi2JsYWMbK1dUCaFkqZNofD9zm2RVriPFuf7HD7A4EbcIeY5F8mK6e+rCTs9t5VPj1kU0vsT/ErAS+IKIbISdQvFvZqTJHwFVF41PQSdIXs/LROQB6GWMCKGMniqLJlsA9VqSYF703QuRrLo8qioaF8yLwLnAzSKi5iKvfJ/fdKoYT+OC2UQKIPousJsJJqxLBaiapXHBPA+cJCIP2hL/tnJvK8hSJUvjTrBtpJiQB6OeZTWpiqXxdSMFzhGRm6OeZXWpimh8M9elwPeixHK1qUL3tIMkmOuAFcBuIZhqU7al2bldVEQutBlSCKbilGlpfGlgFbDMnHax07IGlCUa3+z/B+BMe537VougGMronjy71dPAmbZdtB2CqQ+jtjQeC/MccIqIrBtlQHSQD6MUjS8BbAGWichvbGodgqkZoxKNkga+QhLMalVdEDOlejKqMU2HNLX+tIisivWkejMKS+NT66tF5Kvh7a0/RYvGE+vcJCKXhGCaQZGicW/vL4ELbCtGDHobQFGicefdQ8DpIrKVlII0gqgaQBEDYXfePQ58ANgavphmkbelcefdMyQLs5lUJCME0yDyriIvpPTpJ4rIY2ZhXsjxGkEFyEs02RQZ54vI2vD2Npc8ROOhmi1SBbjvq2oEUjWYPAbCPrW+XERWxFaT5jNfS+PLA98QkSvMFxM0nPmIxgt53dYSOdedd2Flms9cRePOuz8DZ3TTZvwQzJgwF9G48249cKq9n3dlj6A+zFY07rx7lhSquR5ohWDGi9mIxjNdbiYFUv02fDHjyWxE46nLThWR+yLMYXwZRjTZ5IifCcEE0+I+F1Vdpokr7P1kuXcWVJaMaC5U1etVdS9VnfRcd0EwLap6oKruYa9DMMHwhGCCoVFVCcEEQRAEQRAEQRAEwWz5P6xpPeOm5pXjAAAAAElFTkSuQmCC" alt="فكرتي"></div>
+        <p>وكالة تقنية متخصصة في بناء الحلول البرمجية والتحول الرقمي. نساعد الشركات والمؤسسات الناشئة على النمو في العصر الرقمي.</p>
+        <div class="socials">
+          <a href="#" aria-label="linkedin">in</a>
+          <a href="#" aria-label="instagram">ig</a>
+          <a href="#" aria-label="x">𝕏</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>روابط سريعة</h4>
+        <a href="#why">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#approach">آلية العمل</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div class="foot-col">
+        <h4>خدماتنا</h4>
+        <a href="#services">أنظمة الأعمال</a>
+        <a href="#services">تطبيقات الويب والجوال</a>
+        <a href="#services">الأتمتة والذكاء الاصطناعي</a>
+        <a href="#services">الاستضافة السحابية</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل معنا</h4>
+        <a href="mailto:info@fikrity.com">info@fikrity.com</a>
+        <a href="tel:+201000000000">‎+20 100 000 0000</a>
+        <a href="#">القاهرة · الرياض</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 فكرتي. جميع الحقوق محفوظة.</span>
+      <span>سياسة الخصوصية · الشروط والأحكام</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const sibs=[...e.target.parentElement.children].filter(c=>c.classList.contains('reveal'));
+        const idx=sibs.indexOf(e.target);
+        e.target.style.transitionDelay=(idx>=0?idx*80:0)+'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // counters
+  const countIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target;const target=+el.dataset.count;let cur=0;
+        const step=Math.max(1,Math.ceil(target/60));
+        const tick=()=>{cur+=step;if(cur>=target){cur=target;}el.innerHTML='<span class="accent">+</span>'+cur;if(cur<target)requestAnimationFrame(tick);};
+        tick();countIO.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+</script>
+</body>
+</html>
